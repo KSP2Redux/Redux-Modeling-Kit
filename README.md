@@ -1,0 +1,44 @@
+# KSP2 Redux Modeling Kit
+
+[![CC BY 4.0][cc-by-shield]][cc-by]
+
+This repo contains premade assets, templates, and presets to help modders create 3D assets for KSP2 Redux.
+
+## Texturing Software Presets
+
+### InstaMAT Studio
+
+Copy the [`Textures\InstaMAT\Templates\KSP2 Part.IMP`](./Textures/InstaMAT/Templates/KSP%202%20Part.IMP) file from this repo into the `Documents\InstaMAT\Library\Templates\` folder on your computer.
+
+You will then be able to use the "**KSP 2 Part**" template when creating a new *Asset Texturing* project.
+
+![InstaMAT-project-setup](./Images/InstaMAT_project_template.png)
+
+### Substance 3D Painter
+
+The Substance 3D Painter presets are composed of multiple files to be installed at various locations in the `Documents\Adobe\Adobe Substance 3D Painter\assets\` folder:
+
+- [`Textures\Substance Painter\export-presets\KSP2 Part.spexp`](./Textures/Substance%20Painter/export-presets/KSP2%20Part.spexp) -> `export-presets\`
+- [`Textures\Substance Painter\smart-materials\KSP2 Part.spsm`](./Textures/Substance%20Painter/smart-materials/KSP2%20Part.spsm) -> `smart-materials\`
+- [`Textures\Substance Painter\templates\KSP2 Part.spt`](./Textures/Substance%20Painter/templates/KSP2%20Part.spt) -> `templates\`
+
+You can then use the "**KSP2 Part**" project template, Smart Material, and export preset.
+
+![Substance-Painter-presets](./Images/SP_presets.png)
+
+## Pre-made models
+
+The [`Models`](./Models/) folder contains standardized models for various elements of KSP2 Redux 3D assets.
+
+---
+
+## License
+
+This work is licensed under a
+[Creative Commons Attribution 4.0 International License][cc-by].
+
+[![CC BY 4.0][cc-by-image]][cc-by]
+
+[cc-by]: http://creativecommons.org/licenses/by/4.0/
+[cc-by-image]: https://i.creativecommons.org/l/by/4.0/88x31.png
+[cc-by-shield]: https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg
