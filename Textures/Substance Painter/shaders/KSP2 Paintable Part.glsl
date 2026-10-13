@@ -12,6 +12,11 @@
 //-
 //- Unity imports _m and _pm as sRGB textures, so by default the colour channels of both are decoded the same way
 //- here: a mask value of 0.5 paints about a fifth of the way in game. Alpha channels are never decoded.
+//-
+//- Where no layer covers a paint mask channel, the channel is empty, but the export still has to write something
+//- there, and the exported _pm comes out white. The preview therefore draws empty paint mask channels as white too:
+//- fully painted, the way the part looks in game. Give every pm channel a value everywhere, for example with a fill
+//- layer at the bottom of the stack.
 
 import lib-pbr.glsl
 import lib-bent-normal.glsl
@@ -59,6 +64,14 @@ float importedChannel(float value)
   return decode_srgb ? sRGB2linear(value) : value;
 }
 
+// A paint mask channel as the export writes it. Painter stores a grey channel as its value premultiplied by its
+// coverage in r, and the coverage in g, and the export fills uncovered pixels with white.
+float exportedPaintMask(SamplerSparse channel, SparseCoord coord)
+{
+  vec2 sampled = textureSparse(channel, coord).rg;
+  return sampled.r + (1.0 - sampled.g);
+}
+
 void shade(V2F inputs)
 {
   vec3 viewTS = worldSpaceToTangentSpace(getEyeVec(inputs.position), inputs);
@@ -69,10 +82,10 @@ void shade(V2F inputs)
   float metallic = getMetallic(metallic_tex, inputs.sparse_coord);
   float specularLevel = getSpecularLevel(specularlevel_tex, inputs.sparse_coord);
 
-  float accentMask = importedChannel(textureSparse(accent_mask_tex, inputs.sparse_coord).r);
-  float baseMask = importedChannel(textureSparse(base_mask_tex, inputs.sparse_coord).r);
-  float paintShade = importedChannel(textureSparse(paint_shade_tex, inputs.sparse_coord).r);
-  float paintSmoothness = textureSparse(paint_smoothness_tex, inputs.sparse_coord).r;
+  float accentMask = importedChannel(exportedPaintMask(accent_mask_tex, inputs.sparse_coord));
+  float baseMask = importedChannel(exportedPaintMask(base_mask_tex, inputs.sparse_coord));
+  float paintShade = importedChannel(exportedPaintMask(paint_shade_tex, inputs.sparse_coord));
+  float paintSmoothness = exportedPaintMask(paint_smoothness_tex, inputs.sparse_coord);
 
   // The base layer goes on first and the accent layer over it, both shaded by the paint shade.
   float accentWeight = accent_strength * accentMask;

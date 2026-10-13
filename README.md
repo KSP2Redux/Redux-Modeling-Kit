@@ -42,6 +42,8 @@ It reads the paint mask from the user channels that the export preset packs into
 
 The shader's settings set the accent and base paint colours and strengths. **Show paint mask** draws the accent mask in red and the base mask in green. Unity imports `_m` and `_pm` as sRGB textures, so the shader decodes them the same way by default: a mask value of 0.5 paints only about a fifth of the way in game.
 
+Where no layer covers a paint mask channel, the export still writes something there, and it comes out white: fully painted in game. The shader draws empty paint mask channels as white too, so a missing or transparent layer shows up as paint in the viewport. Give every pm channel a value everywhere, for example with a fill layer at the bottom of the stack.
+
 ## Pre-made models
 
 The [`Models`](./Models/) folder contains standardized models for various elements of KSP2 Redux 3D assets.
